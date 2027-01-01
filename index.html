@@ -16,7 +16,7 @@
 
     <style>
         /* =========================================================
-1. THEME VARIABLES & GLASSMORPHISM TOKENS
+        1. THEME VARIABLES & GLASSMORPHISM TOKENS
         ========================================================= */
         :root {
             --bg-base: linear-gradient(135deg, #e8f5ff 0%, #dbeeff 45%, #fce7f3 100%);
@@ -238,82 +238,6 @@
             transform: scale(1.08);
         }
 
-        /* Minimal Luxury Classic Version Button */
-        .classic-luxury-btn {
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 24px 12px 14px;
-            border-radius: 999px;
-            text-decoration: none;
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(15, 23, 42, 0.12);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px rgba(15, 23, 42, 0.08);
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .classic-luxury-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 55%;
-            height: 100%;
-            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
-            transform: skewX(-18deg);
-            transition: left 0.55s ease;
-            pointer-events: none;
-        }
-        .classic-luxury-btn:hover {
-            transform: translateY(-2px);
-            border-color: rgba(15, 23, 42, 0.25);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 30px rgba(15, 23, 42, 0.12);
-        }
-        .classic-luxury-btn:hover::before {
-            left: 140%;
-        }
-        html[data-theme="dark"] .classic-luxury-btn,
-        body.dark-mode .classic-luxury-btn {
-            background: rgba(15, 23, 42, 0.72);
-            border-color: rgba(255, 255, 255, 0.14);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 28px rgba(0, 0, 0, 0.32);
-        }
-        html[data-theme="dark"] .classic-luxury-btn::before,
-        body.dark-mode .classic-luxury-btn::before {
-            background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
-        }
-        html[data-theme="dark"] .classic-luxury-btn:hover,
-        body.dark-mode .classic-luxury-btn:hover {
-            border-color: rgba(226, 199, 146, 0.45);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 20px rgba(226, 199, 146, 0.1);
-        }
-        .classic-luxury-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #b45309;
-            background: rgba(15, 23, 42, 0.04);
-            border: 1px solid rgba(15, 23, 42, 0.1);
-            flex-shrink: 0;
-            transition: transform 0.28s ease;
-        }
-        html[data-theme="dark"] .classic-luxury-icon,
-        body.dark-mode .classic-luxury-icon {
-            color: #e2c792;
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(226, 199, 146, 0.28);
-        }
-        .classic-luxury-btn:hover .classic-luxury-icon {
-            transform: scale(1.06);
-        }
-
         .header-logo-transparent {
             background: transparent; border: none; box-shadow: none; padding: 0;
             display: flex; align-items: center; justify-content: center;
@@ -323,7 +247,7 @@
             mix-blend-mode: normal; filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
         }
 
-        /* Frameless Marquee Logo (no circle, pill, border, bg, or box-shadow) */
+        /* Frameless Marquee Logo */
         .marquee-logo-frameless {
             height: 36px;
             width: auto;
@@ -344,9 +268,7 @@
             filter: drop-shadow(0 4px 14px rgba(244, 114, 182, 0.35));
         }
         @media (min-width: 640px) {
-            .marquee-logo-frameless {
-                height: 40px;
-            }
+            .marquee-logo-frameless { height: 40px; }
         }
         .marquee-divider {
             width: 1px;
@@ -371,18 +293,16 @@
         }
 
         /* =========================================================
-2. SPA PAGE TRANSITIONS
+        2. SPA PAGE TRANSITIONS
         ========================================================= */
-        .app-page {
-            animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        .app-page { animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
         @keyframes pageFadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         /* =========================================================
-3. HERO BANNER (SHARED BY ALL PAGES)
+        3. HERO BANNER (SHARED BY ALL PAGES)
         ========================================================= */
         .hero-perspective {
             perspective: 1200px;
@@ -457,7 +377,7 @@
         }
 
         /* =========================================================
-4. CAPSULE NAVIGATION BAR
+        4. CAPSULE NAVIGATION BAR
         ========================================================= */
         .pill-nav-rail {
             background: var(--pill-bar-bg);
@@ -535,43 +455,18 @@
         html[data-theme="dark"] .pill-nav-btn.active i { color: #0f172a; }
 
         @media (max-width: 1024px) {
-            .pill-nav-rail {
-                padding: 6px 10px;
-                gap: 4px;
-            }
-            .pill-nav-btn,
-            .pill-nav-menu-btn {
-                padding: 7px 10px;
-                font-size: 11px;
-                gap: 5px;
-                letter-spacing: 0.2px;
-            }
-            .pill-nav-divider {
-                margin: 0 3px;
-            }
+            .pill-nav-rail { padding: 6px 10px; gap: 4px; }
+            .pill-nav-btn, .pill-nav-menu-btn { padding: 7px 10px; font-size: 11px; gap: 5px; letter-spacing: 0.2px; }
+            .pill-nav-divider { margin: 0 3px; }
         }
-
         @media (max-width: 640px) {
-            .pill-nav-rail {
-                padding: 5px 8px;
-                gap: 3px;
-                justify-content: flex-start;
-            }
-            .pill-nav-btn,
-            .pill-nav-menu-btn {
-                padding: 6px 9px;
-                font-size: 10px;
-                gap: 4px;
-                flex: 0 0 auto;
-            }
-            .pill-nav-btn i,
-            .pill-nav-menu-btn i {
-                font-size: 10.5px;
-            }
+            .pill-nav-rail { padding: 5px 8px; gap: 3px; justify-content: flex-start; }
+            .pill-nav-btn, .pill-nav-menu-btn { padding: 6px 9px; font-size: 10px; gap: 4px; flex: 0 0 auto; }
+            .pill-nav-btn i, .pill-nav-menu-btn i { font-size: 10.5px; }
         }
 
         /* =========================================================
-5. GAPLESS SEAMLESS PASTEL RGB MARQUEE
+        5. GAPLESS SEAMLESS PASTEL RGB MARQUEE
         ========================================================= */
         .marquee-box {
             overflow: hidden; white-space: nowrap; position: relative;
@@ -602,7 +497,7 @@
         }
 
         /* =========================================================
-6. CHAT HUB, GALLERY, PROJECTS & PORTFOLIO
+        6. CHAT HUB, ADMIN ROBOT CHAT, GALLERY, PROJECTS & PORTFOLIO
         ========================================================= */
         .chat-card-box {
             background: var(--chat-card-bg); border: 1px solid var(--glass-border);
@@ -615,6 +510,72 @@
             border-radius: 999px; padding: 6px 8px 6px 18px;
             display: flex; align-items: center; gap: 10px;
             box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+        }
+
+        /* Admin Robot Chat Card Styling */
+        .admin-robot-canvas {
+            background: linear-gradient(160deg, #d8ecfa 0%, #e7f3fc 52%, #dfeffb 100%);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 18px;
+            padding: 18px 16px;
+            overflow: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .admin-robot-canvas::-webkit-scrollbar { display: none; }
+        html[data-theme="dark"] .admin-robot-canvas,
+        body.dark-mode .admin-robot-canvas {
+            background: linear-gradient(160deg, rgba(15, 34, 58, 0.92) 0%, rgba(19, 44, 72, 0.88) 55%, rgba(13, 29, 49, 0.94) 100%);
+            border-color: rgba(125, 211, 252, 0.2);
+        }
+        .admin-robot-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            background: #47c100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(71, 193, 0, 0.28);
+        }
+        .admin-robot-bubble {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 18px;
+            border-top-left-radius: 6px;
+            padding: 11px 15px;
+            font-size: 13px;
+            line-height: 1.5;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        }
+        .admin-robot-time {
+            font-size: 10.5px;
+            color: #64748b;
+            white-space: nowrap;
+            padding-bottom: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+        html[data-theme="dark"] .admin-robot-time,
+        body.dark-mode .admin-robot-time {
+            color: #94a3b8;
+        }
+
+        @keyframes adminRowPopIn {
+            0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .admin-chat-row {
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        .admin-chat-row.is-visible {
+            animation: adminRowPopIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .admin-chat-row.is-fading {
+            opacity: 0 !important;
+            transform: translateY(-6px) scale(0.97) !important;
         }
 
         .sparkle-marquee-container {
@@ -712,7 +673,7 @@
         .award-action-btn:hover { transform: translateY(-2px) scale(1.04); }
 
         /* =========================================================
-7. AWARD & ACTIVITIES TOPIC CARDS
+        7. AWARD & ACTIVITIES TOPIC CARDS
         ========================================================= */
         .award-topic-card {
             background: var(--glass-bg);
@@ -727,31 +688,15 @@
         .award-topic-card:hover {
             box-shadow: 0 22px 48px rgba(56, 189, 248, 0.16), 0 8px 24px rgba(244, 114, 182, 0.12);
         }
-        .award-full-img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
+        .award-full-img { width: 100%; height: auto; display: block; object-fit: cover; }
         .reel-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #ffffff;
-            background: linear-gradient(135deg, #1877f2 0%, #38bdf8 55%, #ec4899 100%);
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 20px; border-radius: 999px; font-size: 13px; font-weight: 600;
+            color: #ffffff; background: linear-gradient(135deg, #1877f2 0%, #38bdf8 55%, #ec4899 100%);
             box-shadow: 0 8px 22px rgba(24, 119, 242, 0.28);
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
-            text-decoration: none;
+            transition: transform 0.22s ease, box-shadow 0.22s ease; text-decoration: none;
         }
-        .reel-btn:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 12px 28px rgba(236, 72, 153, 0.32);
-        }
+        .reel-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 28px rgba(236, 72, 153, 0.32); }
         .luxury-awards-panel {
             background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.84));
             border: 1px solid rgba(251, 191, 36, 0.34);
@@ -768,22 +713,15 @@
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
         .luxury-award-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 14px 16px;
-            border-radius: 18px;
-            background: rgba(148, 163, 184, 0.08);
+            display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px;
+            border-radius: 18px; background: rgba(148, 163, 184, 0.08);
             border: 1px solid rgba(251, 191, 36, 0.18);
             transition: transform 0.22s ease, border-color 0.22s ease;
         }
-        .luxury-award-row:hover {
-            transform: translateX(4px);
-            border-color: rgba(251, 191, 36, 0.55);
-        }
+        .luxury-award-row:hover { transform: translateX(4px); border-color: rgba(251, 191, 36, 0.55); }
 
         /* =========================================================
-8. TOGGLES, MODALS & WARP OVERLAY
+        8. TOGGLES, MODALS & WARP OVERLAY
         ========================================================= */
         .kt-switch { position: relative; display: inline-block; width: 62px; height: 32px; flex-shrink: 0; }
         .kt-switch input { opacity: 0; width: 0; height: 0; }
@@ -832,14 +770,6 @@
             opacity: 0; pointer-events: none; transform: translateY(14px); transition: all 0.3s ease;
         }
         #scrollTopBtn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-
-        @keyframes ktBubblePopIn {
-            0% { opacity: 0; transform: translateY(14px) scale(0.92); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .kt-chat-anim-item { opacity: 0; transform: translateY(14px) scale(0.92); }
-        .kt-chat-anim-item.kt-show { animation: ktBubblePopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .kt-chat-fade-out { opacity: 0 !important; transform: translateY(-6px) scale(0.97) !important; transition: opacity 0.5s ease, transform 0.5s ease !important; }
     </style>
 </head>
 <body class="flex flex-col min-h-screen dark-mode overflow-x-clip">
@@ -856,7 +786,7 @@
 
     <!-- Watermark Logo -->
     <img data-gdrive-logo="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
-         src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+         data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
          alt="" aria-hidden="true" class="bg-watermark">
 
     <!-- =========================================================
@@ -867,7 +797,7 @@
             <button type="button" data-page="home" class="js-page-trigger flex items-center gap-3 group shrink-0 text-left cursor-pointer">
                 <div class="header-logo-transparent w-11 h-11 shrink-0">
                     <img data-gdrive-logo="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
-                         src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                         data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES Logo"
                          class="w-full h-full object-contain group-hover:scale-105 transition">
                 </div>
@@ -911,7 +841,7 @@
                         <span class="online-dot"></span>
                         <span>SYSTEM ONLINE</span>
                     </div>
-                    <img src="https://lh3.googleusercontent.com/d/1INe1xS4F22h1Ex_aST8e0n1f5RRZBiXK"
+                    <img data-gdrive-id="1INe1xS4F22h1Ex_aST8e0n1f5RRZBiXK"
                          onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES'"
                          alt="KT ARCHIVES Hero Banner"
                          class="w-full h-full object-cover">
@@ -919,7 +849,7 @@
             </div>
             <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                    <img data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES"
                          class="marquee-logo-frameless">
@@ -939,7 +869,7 @@
         </section>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-            <!-- CAPSULE NAVIGATION BAR (HOME — BELOW HERO + MARQUEE) -->
+            <!-- CAPSULE NAVIGATION BAR (HOME) -->
             <nav aria-label="Main Navigation" class="w-full flex justify-center">
                 <div class="pill-nav-rail no-scrollbar">
                     <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
@@ -960,192 +890,232 @@
 
             <!-- INTRO BANNER -->
             <section id="design" class="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/d/1Q2JAPQatmwNkR-54Uct3boFPZvCn2WxO"
+                <img data-gdrive-id="1Q2JAPQatmwNkR-54Uct3boFPZvCn2WxO"
                      onerror="this.src='https://placehold.co/1200x500/fce7f3/0f172a?text=Welcome+to+KT+ARCHIVES'"
                      alt="Intro Banner"
                      class="w-full h-auto block rounded-none">
             </section>
 
-        <!-- CHAT HUB + ONGOING PROJECTS -->
-        <section id="chat-hub" class="glass-card p-5 sm:p-8 space-y-9">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Left Card: คุยกับเปรม Ai -->
-                <div class="chat-card-box p-5 flex flex-col justify-between gap-4">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <img src="https://lh3.googleusercontent.com/d/1FRc8r01ZFW45SSjwaPOgyr6-Le7VBo5Z"
-                                 onerror="this.src='https://placehold.co/80x80/e0f2fe/0f172a?text=AI'"
-                                 alt="เปรม Ai" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="font-bold text-base">คุยกับเปรม Ai</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-600">ONLINE</span>
+            <!-- CHAT HUB + ONGOING PROJECTS -->
+            <section id="chat-hub" class="glass-card p-5 sm:p-8 space-y-9">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Left Card: คุยกับเปรม Ai -->
+                    <div class="chat-card-box p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <img data-gdrive-id="1FRc8r01ZFW45SSjwaPOgyr6-Le7VBo5Z"
+                                     onerror="this.src='https://placehold.co/80x80/e0f2fe/0f172a?text=AI'"
+                                     alt="เปรม Ai" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-base">คุยกับเปรม Ai</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-600">ONLINE</span>
+                                    </div>
+                                    <div class="text-xs opacity-65">บอทสายกวน ถามอะไรตอบหมด (แต่กวนนะ)</div>
                                 </div>
-                                <div class="text-xs opacity-65">บอทสายกวน ถามอะไรตอบหมด (แต่กวนนะ)</div>
+                            </div>
+                            <button id="togglePremChatBtn" type="button"
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-sky-400 to-pink-400 shadow-md shadow-pink-200/50 hover:scale-105 transition cursor-pointer shrink-0">
+                                <i class="fa-solid fa-comment-dots"></i>
+                                <span id="togglePremChatLabel">ซ่อนแชท</span>
+                            </button>
+                        </div>
+
+                        <div id="premChatLog" class="space-y-2.5 min-h-[140px] max-h-56 overflow-y-auto pr-1 text-xs sm:text-sm">
+                            <div class="max-w-[90%] rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm border border-slate-100 dark:border-slate-700" style="background: var(--line-bubble-in);">
+                                ว่าไงจ๊ะมนุษย์ มีอะไรจะถามเปรมก็พิมพ์มา ถ้าคำถามไม่คม เดี๋ยวเปรมตอกกลับแบบเจ็บๆ นะจ๊ะ 😎
                             </div>
                         </div>
-                        <button id="togglePremChatBtn" type="button"
-                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-sky-400 to-pink-400 shadow-md shadow-pink-200/50 hover:scale-105 transition cursor-pointer shrink-0">
-                            <i class="fa-solid fa-comment-dots"></i>
-                            <span id="togglePremChatLabel">ซ่อนแชท</span>
-                        </button>
+
+                        <form id="premChatForm" class="prem-input-bar">
+                            <input id="premChatInput" type="text" placeholder="พิมพ์ข้อความกวนๆ หรือคำถามที่นี่..."
+                                   class="flex-1 bg-transparent border-none outline-none text-xs sm:text-sm placeholder:text-slate-400">
+                            <button type="submit" aria-label="ส่งข้อความ"
+                                    class="w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center transition cursor-pointer shrink-0">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
                     </div>
 
-                    <div id="premChatLog" class="space-y-2.5 min-h-[140px] max-h-56 overflow-y-auto pr-1 text-xs sm:text-sm">
-                        <div class="max-w-[90%] rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm border border-slate-100 dark:border-slate-700" style="background: var(--line-bubble-in);">
-                            ว่าไงจ๊ะมนุษย์ มีอะไรจะถามเปรมก็พิมพ์มา ถ้าคำถามไม่คม เดี๋ยวเปรมตอกกลับแบบเจ็บๆ นะจ๊ะ 😎
+                    <!-- Right Card: Admin Robot Chat (3 Stacked Rows, #47c100 Avatars, Live HH:MM, Looping Pop-In) -->
+                    <div class="chat-card-box p-5 flex flex-col justify-between gap-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-[#47c100] shadow-sm shadow-[#47c100]/50"></span>
+                                <span class="font-bold text-sm sm:text-base tracking-wide">Admin</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-400/30">LIVE</span>
+                            </div>
+                            <span class="text-[11px] opacity-55 font-medium">Auto Notice</span>
+                        </div>
+
+                        <div id="adminRobotChatBox" class="admin-robot-canvas flex-1 flex flex-col justify-center gap-3.5">
+                            <!-- Row 1 -->
+                            <div id="adminRow1" class="admin-chat-row flex items-start gap-3">
+                                <div class="admin-robot-avatar" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
+                                        <line x1="12" y1="2.5" x2="12" y2="6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="12" cy="2.5" r="1.5" fill="#ffffff"/>
+                                        <rect x="4.5" y="6.5" width="15" height="12.5" rx="4.5" fill="#ffffff"/>
+                                        <circle cx="9.2" cy="12.5" r="1.7" fill="#47c100"/>
+                                        <circle cx="14.8" cy="12.5" r="1.7" fill="#47c100"/>
+                                        <path d="M9.5 16.2C10.8 17.2 13.2 17.2 14.5 16.2" stroke="#47c100" stroke-width="1.8" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1 space-y-1">
+                                    <div class="text-[11.5px] font-semibold opacity-80 px-1">Admin</div>
+                                    <div class="flex items-end gap-2">
+                                        <div class="admin-robot-bubble">ยินดีต้อนรับเข้าสู่เว็บไซต์นะคุณ แอบเข้ามาส่องอะดิ้ เอาเถอะๆ ไม่มีไรให้ส่องหรอก ที่ทำเว็บนี้เพราะว่างเฉยๆ 😂</div>
+                                        <span class="admin-robot-time js-admin-live-time">12:42</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Row 2 -->
+                            <div id="adminRow2" class="admin-chat-row flex items-start gap-3">
+                                <div class="admin-robot-avatar" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
+                                        <line x1="12" y1="2.5" x2="12" y2="6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="12" cy="2.5" r="1.5" fill="#ffffff"/>
+                                        <rect x="4.5" y="6.5" width="15" height="12.5" rx="4.5" fill="#ffffff"/>
+                                        <circle cx="9.2" cy="12.5" r="1.7" fill="#47c100"/>
+                                        <circle cx="14.8" cy="12.5" r="1.7" fill="#47c100"/>
+                                        <path d="M9.5 16.2C10.8 17.2 13.2 17.2 14.5 16.2" stroke="#47c100" stroke-width="1.8" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1 space-y-1">
+                                    <div class="text-[11.5px] font-semibold opacity-80 px-1">Admin</div>
+                                    <div class="flex items-end gap-2">
+                                        <div class="admin-robot-bubble">ถ้าเจอผลงานถูกใจก็กดดูได้นะ ส่วนถ้าจะจ้างงาน... เดี๋ยวค่อยคุยกันหลังไมค์ อย่าเพิ่งเขิน! ✨</div>
+                                        <span class="admin-robot-time js-admin-live-time">12:42</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Row 3 -->
+                            <div id="adminRow3" class="admin-chat-row flex items-start gap-3">
+                                <div class="admin-robot-avatar" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none">
+                                        <line x1="12" y1="2.5" x2="12" y2="6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="12" cy="2.5" r="1.5" fill="#ffffff"/>
+                                        <rect x="4.5" y="6.5" width="15" height="12.5" rx="4.5" fill="#ffffff"/>
+                                        <circle cx="9.2" cy="12.5" r="1.7" fill="#47c100"/>
+                                        <circle cx="14.8" cy="12.5" r="1.7" fill="#47c100"/>
+                                        <path d="M9.5 16.2C10.8 17.2 13.2 17.2 14.5 16.2" stroke="#47c100" stroke-width="1.8" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1 space-y-1">
+                                    <div class="text-[11.5px] font-semibold opacity-80 px-1">Admin</div>
+                                    <div class="flex items-end gap-2">
+                                        <div class="admin-robot-bubble">แวะมาส่องเฉยๆ คร้าบ เว็บสวยมาก! 😎</div>
+                                        <span class="admin-robot-time js-admin-live-time">12:42</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-
-                    <form id="premChatForm" class="prem-input-bar">
-                        <input id="premChatInput" type="text" placeholder="พิมพ์ข้อความกวนๆ หรือคำถามที่นี่..."
-                               class="flex-1 bg-transparent border-none outline-none text-xs sm:text-sm placeholder:text-slate-400">
-                        <button type="submit" aria-label="ส่งข้อความ"
-                                class="w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center transition cursor-pointer shrink-0">
-                            <i class="fa-solid fa-paper-plane text-xs"></i>
-                        </button>
-                    </form>
                 </div>
 
-                <!-- Right Card: กิตติ้ธัชช -->
-                <div class="chat-card-box p-5 flex flex-col justify-between gap-4">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-[#06C755] text-white flex items-center justify-center text-xl shadow-sm">
-                                <i class="fa-brands fa-line"></i>
-                            </div>
-                            <div>
-                                <div class="font-bold text-base">กิตติ้ธัชช</div>
-                                <div class="text-xs text-emerald-500 font-medium">● Active Now</div>
-                            </div>
+                <!-- Ongoing Projects -->
+                <div id="projects" class="pt-6 border-t border-white/50 dark:border-slate-700/50 space-y-6">
+                    <div class="text-center space-y-3">
+                        <div>
+                            <span class="projects-badge">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-300 animate-pulse"></span>
+                                ACTIVE PROJECTS
+                            </span>
                         </div>
-                        <span class="text-xs opacity-50 font-medium">LINE Chat</span>
+                        <div class="projects-title-wrap inline-flex flex-col items-center gap-2">
+                            <h2 class="text-2xl sm:text-3xl projects-heading-sleek">
+                                <i class="fa-solid fa-rocket rocket-float text-xl sm:text-2xl"></i>
+                                <span data-i18n="projectsTitle">โปรเจคที่กำลังทำ</span>
+                            </h2>
+                        </div>
+                        <p class="text-xs sm:text-sm font-normal" style="color: var(--text-muted);" data-i18n="projectsSub">"เพราะความธรรมดาโลกไม่จำ เลยต้องปั้นโปรเจคใหม่ทุกสัปดาห์"</p>
                     </div>
 
-                    <div id="ktChatLog" class="rounded-2xl p-4 space-y-3 min-h-[190px] max-h-60 overflow-y-auto text-xs sm:text-sm" style="background: var(--line-bg);">
-                        <div class="flex items-start gap-2.5">
-                            <div id="ktAvatarAnim" class="kt-chat-anim-item w-8 h-8 rounded-full bg-gradient-to-tr from-sky-400 to-pink-400 text-white text-[11px] font-bold flex items-center justify-center shrink-0 shadow-sm">
-                                KT
-                            </div>
-                            <div class="space-y-2 max-w-[85%]">
-                                <div id="ktMsg1" class="kt-chat-anim-item rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" style="background: var(--line-bubble-in);">
-                                    ยินดีต้อนรับเข้าสู่เว็บไซต์นะคุณ แอบเข้ามาส่องอะดิ้ เอาเถอะๆ ไม่มีไรให้ส่องหรอก ที่ทำเว็บนี้เพราะว่างเฉยๆ 😂
-                                </div>
-                                <div id="ktMsg2" class="kt-chat-anim-item rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm" style="background: var(--line-bubble-in);">
-                                    ถ้าเจอผลงานถูกใจก็กดดูได้นะ ส่วนถ้าจะจ้างงาน... เดี๋ยวค่อยคุยกันหลังไมค์ อย่าเพิ่งเขิน! ✨
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                        <div class="project-float-wrap-1">
+                            <div class="project-neon-card js-tilt-card">
+                                <div class="project-card-inner">
+                                    <div class="project-glare"></div>
+                                    <img data-gdrive-id="1fs8djoZ1yZWlqDNPiTbR3QLlv-H21Q2J"
+                                         onerror="this.src='https://placehold.co/800x400/bae6fd/0f172a?text=SEARCH+Project'"
+                                         alt="Ongoing Project 1">
+                                    <div class="project-status-bar">
+                                        <span class="text-xs font-semibold truncate">SEARCH Project</span>
+                                        <span class="project-status-pill pill-progress"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>IN PROGRESS</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="flex justify-end">
-                            <div id="ktMsg3" class="kt-chat-anim-item rounded-2xl rounded-tr-sm px-4 py-2 text-slate-900 shadow-sm max-w-[80%]" style="background: var(--line-bubble-out);">
-                                แวะมาส่องเฉยๆ คร้าบ เว็บสวยมาก! 😎
+
+                        <div class="project-float-wrap-2">
+                            <div class="project-neon-card js-tilt-card">
+                                <div class="project-card-inner">
+                                    <div class="project-glare"></div>
+                                    <img data-gdrive-id="1KRkbAFHar5-13Xyd3nceE1eiZS1z2hsg"
+                                         onerror="this.src='https://placehold.co/800x400/fbcfe8/0f172a?text=UI+Project'"
+                                         alt="Ongoing Project 2">
+                                    <div class="project-status-bar">
+                                        <span class="text-xs font-semibold truncate">UI Project</span>
+                                        <span class="project-status-pill pill-preview"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>UI PREVIEW</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Ongoing Projects -->
-            <div id="projects" class="pt-6 border-t border-white/50 dark:border-slate-700/50 space-y-6">
-                <div class="text-center space-y-3">
+            <!-- SPARKLE GALLERY -->
+            <section id="gallery" class="space-y-2">
+                <div class="sparkle-marquee-container">
+                    <div class="sparkle-marquee-track">
+                        <div class="sparkle-image-card"><img data-gdrive-id="1kFCZOCFYErsn2bqBaa-d8sN99oC15lCu" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=1'" alt="Gallery 1"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1EH59VmvQxcXuDOi4Lax6XvU_zR23atJy" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=2'" alt="Gallery 2"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1uzhsyzC0WptxreFd64YYm5jVfc0jbCkG" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=3'" alt="Gallery 3"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1-vG1xy8_e0OTG9CTzU3GrwfB-m1KJXtX" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=4'" alt="Gallery 4"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1wAHYf8xdueW2hi4tBu33JdMJiHn70Vtv" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=5'" alt="Gallery 5"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1g6OT1jjhSgzY_8ZimRN1BcwzdoocFrSR" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=6'" alt="Gallery 6"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="17o_qLlP6y4OXZC9wFo2ZkL_jUon3ip87" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=7'" alt="Gallery 7"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1giyoaRv0naYT7Aiiu5i1GeaAY1KLSVqV" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=8'" alt="Gallery 8"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1kFCZOCFYErsn2bqBaa-d8sN99oC15lCu" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=1'" alt="Gallery 1"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1EH59VmvQxcXuDOi4Lax6XvU_zR23atJy" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=2'" alt="Gallery 2"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1uzhsyzC0WptxreFd64YYm5jVfc0jbCkG" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=3'" alt="Gallery 3"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1-vG1xy8_e0OTG9CTzU3GrwfB-m1KJXtX" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=4'" alt="Gallery 4"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1wAHYf8xdueW2hi4tBu33JdMJiHn70Vtv" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=5'" alt="Gallery 5"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1g6OT1jjhSgzY_8ZimRN1BcwzdoocFrSR" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=6'" alt="Gallery 6"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="17o_qLlP6y4OXZC9wFo2ZkL_jUon3ip87" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=7'" alt="Gallery 7"></div>
+                        <div class="sparkle-image-card"><img data-gdrive-id="1giyoaRv0naYT7Aiiu5i1GeaAY1KLSVqV" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=8'" alt="Gallery 8"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIDEO PREVIEW CARDS -->
+            <section id="video" class="glass-card p-4 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <span class="projects-badge">
-                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-300 animate-pulse"></span>
-                            ACTIVE PROJECTS
-                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold pastel-rgb-text"><i class="fa-solid fa-clapperboard mr-2"></i>ตัวอย่างคลิปวิดีโอ</h2>
+                        <p class="text-xs sm:text-sm opacity-75">คัดสรรผลงานวิดีโอเด่น กดที่การ์ดเพื่อชมรายละเอียดและเปิดรับชมบน YouTube</p>
                     </div>
-                    <div class="projects-title-wrap inline-flex flex-col items-center gap-2">
-                        <h2 class="text-2xl sm:text-3xl projects-heading-sleek">
-                            <i class="fa-solid fa-rocket rocket-float text-xl sm:text-2xl"></i>
-                            <span data-i18n="projectsTitle">โปรเจคที่กำลังทำ</span>
-                        </h2>
-                    </div>
-                    <p class="text-xs sm:text-sm font-normal" style="color: var(--text-muted);" data-i18n="projectsSub">"เพราะความธรรมดาโลกไม่จำ เลยต้องปั้นโปรเจคใหม่ทุกสัปดาห์"</p>
+                    <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/85 dark:bg-slate-800/85 text-rose-500 border border-rose-200/80 dark:border-rose-500/30 shadow-sm">
+                        <i class="fa-brands fa-youtube mr-1"></i>4 Videos
+                    </span>
                 </div>
+                <div id="videoGrid" class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </section>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-                    <div class="project-float-wrap-1">
-                        <div class="project-neon-card js-tilt-card">
-                            <div class="project-card-inner">
-                                <div class="project-glare"></div>
-                                <img src="https://lh3.googleusercontent.com/d/1fs8djoZ1yZWlqDNPiTbR3QLlv-H21Q2J"
-                                     onerror="this.src='https://placehold.co/800x400/bae6fd/0f172a?text=SEARCH+Project'"
-                                     alt="Ongoing Project 1">
-                                <div class="project-status-bar">
-                                    <span class="text-xs font-semibold truncate">SEARCH Project</span>
-                                    <span class="project-status-pill pill-progress"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>IN PROGRESS</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-float-wrap-2">
-                        <div class="project-neon-card js-tilt-card">
-                            <div class="project-card-inner">
-                                <div class="project-glare"></div>
-                                <img src="https://lh3.googleusercontent.com/d/1KRkbAFHar5-13Xyd3nceE1eiZS1z2hsg"
-                                     onerror="this.src='https://placehold.co/800x400/fbcfe8/0f172a?text=UI+Project'"
-                                     alt="Ongoing Project 2">
-                                <div class="project-status-bar">
-                                    <span class="text-xs font-semibold truncate">UI Project</span>
-                                    <span class="project-status-pill pill-preview"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>UI PREVIEW</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- PORTFOLIO & ACTIVITIES LIST -->
+            <section id="portfolio-section" class="glass-card p-6 sm:p-9 space-y-5">
+                <div class="text-center space-y-1.5">
+                    <div class="portfolio-title-pink-blue" data-i18n="portfolioTitle">รวมผลงานและกิจกรรมทั้งหมด</div>
+                    <div class="portfolio-underline-pink-blue"></div>
+                    <p class="text-xs opacity-65 pt-1">เลื่อนเมาส์วางเพื่อหยุดอ่าน • คลิกปุ่ม AWARD เพื่อเปิดหน้า AWARD</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- SPARKLE GALLERY -->
-        <section id="gallery" class="space-y-2">
-            <div class="sparkle-marquee-container">
-                <div class="sparkle-marquee-track">
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1kFCZOCFYErsn2bqBaa-d8sN99oC15lCu" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=1'" alt="Gallery 1"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1EH59VmvQxcXuDOi4Lax6XvU_zR23atJy" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=2'" alt="Gallery 2"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1uzhsyzC0WptxreFd64YYm5jVfc0jbCkG" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=3'" alt="Gallery 3"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1-vG1xy8_e0OTG9CTzU3GrwfB-m1KJXtX" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=4'" alt="Gallery 4"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1wAHYf8xdueW2hi4tBu33JdMJiHn70Vtv" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=5'" alt="Gallery 5"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1g6OT1jjhSgzY_8ZimRN1BcwzdoocFrSR" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=6'" alt="Gallery 6"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/17o_qLlP6y4OXZC9wFo2ZkL_jUon3ip87" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=7'" alt="Gallery 7"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1giyoaRv0naYT7Aiiu5i1GeaAY1KLSVqV" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=8'" alt="Gallery 8"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1kFCZOCFYErsn2bqBaa-d8sN99oC15lCu" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=1'" alt="Gallery 1"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1EH59VmvQxcXuDOi4Lax6XvU_zR23atJy" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=2'" alt="Gallery 2"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1uzhsyzC0WptxreFd64YYm5jVfc0jbCkG" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=3'" alt="Gallery 3"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1-vG1xy8_e0OTG9CTzU3GrwfB-m1KJXtX" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=4'" alt="Gallery 4"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1wAHYf8xdueW2hi4tBu33JdMJiHn70Vtv" onerror="this.src='https://placehold.co/230x136/bae6fd/0f172a?text=5'" alt="Gallery 5"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1g6OT1jjhSgzY_8ZimRN1BcwzdoocFrSR" onerror="this.src='https://placehold.co/230x136/fbcfe8/0f172a?text=6'" alt="Gallery 6"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/17o_qLlP6y4OXZC9wFo2ZkL_jUon3ip87" onerror="this.src='https://placehold.co/230x136/e0f2fe/0f172a?text=7'" alt="Gallery 7"></div>
-                    <div class="sparkle-image-card"><img src="https://lh3.googleusercontent.com/d/1giyoaRv0naYT7Aiiu5i1GeaAY1KLSVqV" onerror="this.src='https://placehold.co/230x136/fce7f3/0f172a?text=8'" alt="Gallery 8"></div>
+                <div class="portfolio-viewport" id="portfolioViewport">
+                    <div class="portfolio-container-list" id="portfolioSliderList"></div>
                 </div>
-            </div>
-        </section>
-
-        <!-- VIDEO PREVIEW CARDS -->
-        <section id="video" class="glass-card p-4 sm:p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-bold pastel-rgb-text"><i class="fa-solid fa-clapperboard mr-2"></i>ตัวอย่างคลิปวิดีโอ</h2>
-                    <p class="text-xs sm:text-sm opacity-75">คัดสรรผลงานวิดีโอเด่น กดที่การ์ดเพื่อชมรายละเอียดและเปิดรับชมบน YouTube</p>
-                </div>
-                <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/85 dark:bg-slate-800/85 text-rose-500 border border-rose-200/80 dark:border-rose-500/30 shadow-sm">
-                    <i class="fa-brands fa-youtube mr-1"></i>4 Videos
-                </span>
-            </div>
-            <div id="videoGrid" class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-        </section>
-
-        <!-- PORTFOLIO & ACTIVITIES LIST -->
-        <section id="portfolio-section" class="glass-card p-6 sm:p-9 space-y-5">
-            <div class="text-center space-y-1.5">
-                <div class="portfolio-title-pink-blue" data-i18n="portfolioTitle">รวมผลงานและกิจกรรมทั้งหมด</div>
-                <div class="portfolio-underline-pink-blue"></div>
-                <p class="text-xs opacity-65 pt-1">เลื่อนเมาส์วางเพื่อหยุดอ่าน • คลิกปุ่ม AWARD เพื่อเปิดหน้า AWARD</p>
-            </div>
-            <div class="portfolio-viewport" id="portfolioViewport">
-                <div class="portfolio-container-list" id="portfolioSliderList"></div>
-            </div>
-        </section>
+            </section>
         </div>
     </main>
 
@@ -1155,7 +1125,6 @@
     <main id="page-award" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="award-top"></div>
 
-        <!-- UNIFIED FULL-BLEED AWARD HERO BANNER + MARQUEE -->
         <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
             <div class="hero-perspective">
                 <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
@@ -1165,7 +1134,8 @@
                         <span class="online-dot"></span>
                         <span>SYSTEM ONLINE</span>
                     </div>
-                    <img src="https://lh3.googleusercontent.com/d/1is_Is83NP9O6C1I4ozZgjik_P24FGbNa"
+                    <!-- UPDATED AWARD HERO BANNER -->
+                    <img data-gdrive-id="1pbJbw0BZ7lYe377jLw1UgREiDXeE9Hra"
                          onerror="this.src='https://placehold.co/1200x400/fde68a/0f172a?text=KT+ARCHIVES+AWARD'"
                          alt="KT ARCHIVES Award Banner"
                          class="w-full h-full object-cover">
@@ -1173,7 +1143,7 @@
             </div>
             <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                    <img data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES"
                          class="marquee-logo-frameless">
@@ -1193,7 +1163,6 @@
         </section>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-            <!-- CAPSULE NAVIGATION BAR (AWARD — BELOW HERO + MARQUEE) -->
             <nav aria-label="Award Navigation" class="w-full flex justify-center">
                 <div class="pill-nav-rail no-scrollbar">
                     <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
@@ -1212,184 +1181,168 @@
                 </div>
             </nav>
 
-            <!-- 5 FULL-WIDTH AWARD TOPIC CARDS -->
             <div class="space-y-7">
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 1 — รางวัลและเกียรติยศ
-                    </span>
-                    <span class="text-[11px] opacity-60">ARCHIVE #01</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/19eWWNz9vLUl9IbLenkGh2cZPgKvrTv1f"
-                     onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Award+Topic+01'"
-                     alt="Award Topic 1" class="award-full-img">
-            </article>
-
-            <!-- Topic 2 + 1 YouTube Video Preview Card -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 2 — ผลงานและการประกวด
-                    </span>
-                    <span class="text-[11px] opacity-60">ARCHIVE #02</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/116uBmMBjqYyDW0teupciNe9oQ0ReAiCl"
-                     onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Award+Topic+02'"
-                     alt="Award Topic 2" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15">
-                    <div class="max-w-xl mx-auto space-y-2.5">
-                        <div class="text-xs font-semibold opacity-75 flex items-center gap-2">
-                            <i class="fa-brands fa-youtube text-rose-500"></i>
-                            <span>วิดีโอประกอบหัวข้อที่ 2</span>
-                        </div>
-                        <div class="js-yt-facade-slot"
-                             data-yt-id="T55QNavEb1E"
-                             data-yt-title="วิดีโอประกอบหัวข้อที่ 2"
-                             data-yt-desc="คลิปวิดีโอประกอบผลงานหัวข้อที่ 2 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                             data-yt-url="https://youtu.be/T55QNavEb1E?si=0BbpjBrQSnL4ynEm"></div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 1 — รางวัลและเกียรติยศ
+                        </span>
+                        <span class="text-[11px] opacity-60">ARCHIVE #01</span>
                     </div>
-                </div>
-            </article>
+                    <img data-gdrive-id="19eWWNz9vLUl9IbLenkGh2cZPgKvrTv1f"
+                         onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Award+Topic+01'"
+                         alt="Award Topic 1" class="award-full-img">
+                </article>
 
-            <!-- Topic 3 + 2 YouTube Video Preview Cards -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 3 — สื่อสร้างสรรค์และวิดีโอ
-                    </span>
-                    <span class="text-[11px] opacity-60">ARCHIVE #03</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/1aBWvK1rH7p-JQII35TtXxnyXOuLJ2lMy"
-                     onerror="this.src='https://placehold.co/1280x720/dbeafe/0f172a?text=Award+Topic+03'"
-                     alt="Award Topic 3" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15">
-                    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="space-y-1.5">
-                            <div class="text-xs font-semibold opacity-75">วิดีโอที่ 1</div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 2 — ผลงานและการประกวด
+                        </span>
+                        <span class="text-[11px] opacity-60">ARCHIVE #02</span>
+                    </div>
+                    <img data-gdrive-id="116uBmMBjqYyDW0teupciNe9oQ0ReAiCl"
+                         onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Award+Topic+02'"
+                         alt="Award Topic 2" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15">
+                        <div class="max-w-xl mx-auto space-y-2.5">
+                            <div class="text-xs font-semibold opacity-75 flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-rose-500"></i>
+                                <span>วิดีโอประกอบหัวข้อที่ 2</span>
+                            </div>
                             <div class="js-yt-facade-slot"
-                                 data-yt-id="b1LmESshlDc"
-                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 3 (#1)"
-                                 data-yt-desc="คลิปวิดีโอที่ 1 ประกอบหัวข้อที่ 3 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                                 data-yt-url="https://youtu.be/b1LmESshlDc?si=IOiHqi9oEqp8Yluv"></div>
+                                 data-yt-id="T55QNavEb1E"
+                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 2"
+                                 data-yt-desc="คลิปวิดีโอประกอบผลงานหัวข้อที่ 2 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                 data-yt-url="https://youtu.be/T55QNavEb1E?si=0BbpjBrQSnL4ynEm"></div>
                         </div>
-                        <div class="space-y-1.5">
-                            <div class="text-xs font-semibold opacity-75">วิดีโอที่ 2</div>
+                    </div>
+                </article>
+
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 3 — สื่อสร้างสรรค์และวิดีโอ
+                        </span>
+                        <span class="text-[11px] opacity-60">ARCHIVE #03</span>
+                    </div>
+                    <img data-gdrive-id="1aBWvK1rH7p-JQII35TtXxnyXOuLJ2lMy"
+                         onerror="this.src='https://placehold.co/1280x720/dbeafe/0f172a?text=Award+Topic+03'"
+                         alt="Award Topic 3" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15">
+                        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <div class="text-xs font-semibold opacity-75">วิดีโอที่ 1</div>
+                                <div class="js-yt-facade-slot"
+                                     data-yt-id="b1LmESshlDc"
+                                     data-yt-title="วิดีโอประกอบหัวข้อที่ 3 (#1)"
+                                     data-yt-desc="คลิปวิดีโอที่ 1 ประกอบหัวข้อที่ 3 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                     data-yt-url="https://youtu.be/b1LmESshlDc?si=IOiHqi9oEqp8Yluv"></div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="text-xs font-semibold opacity-75">วิดีโอที่ 2</div>
+                                <div class="js-yt-facade-slot"
+                                     data-yt-id="hJhhzdN5IO4"
+                                     data-yt-title="วิดีโอประกอบหัวข้อที่ 3 (#2)"
+                                     data-yt-desc="คลิปวิดีโอที่ 2 ประกอบหัวข้อที่ 3 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                     data-yt-url="https://youtu.be/hJhhzdN5IO4?si=8nYVFy2Wl8SCXHzA"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 4 — คลิปสั้นและ Reels
+                        </span>
+                        <span class="text-[11px] opacity-60">ARCHIVE #04</span>
+                    </div>
+                    <img data-gdrive-id="1kRm7SZGcI6bOuEhniqTQDCKflxFeZOgF"
+                         onerror="this.src='https://placehold.co/1280x720/ede9fe/0f172a?text=Award+Topic+04'"
+                         alt="Award Topic 4" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-3">
+                        <a href="https://www.facebook.com/reel/1198961061692492/" target="_blank" rel="noopener noreferrer" class="reel-btn">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>คลิกดูวิดีโอ Reel #1</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <a href="https://www.facebook.com/reel/1208453320404233" target="_blank" rel="noopener noreferrer" class="reel-btn">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>คลิกดูวิดีโอ Reel #2</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 5 — ผลงานเด่นเพิ่มเติม
+                        </span>
+                        <span class="text-[11px] opacity-60">ARCHIVE #05</span>
+                    </div>
+                    <img data-gdrive-id="1Cxfzs96G7R8SXaifM_83Cgw-ilXw-z6Q"
+                         onerror="this.src='https://placehold.co/1280x720/fef3c7/0f172a?text=Award+Topic+05'"
+                         alt="Award Topic 5" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15">
+                        <div class="max-w-xl mx-auto space-y-2.5">
+                            <div class="text-xs font-semibold opacity-75 flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-rose-500"></i>
+                                <span>วิดีโอประกอบหัวข้อที่ 5</span>
+                            </div>
                             <div class="js-yt-facade-slot"
-                                 data-yt-id="hJhhzdN5IO4"
-                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 3 (#2)"
-                                 data-yt-desc="คลิปวิดีโอที่ 2 ประกอบหัวข้อที่ 3 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                                 data-yt-url="https://youtu.be/hJhhzdN5IO4?si=8nYVFy2Wl8SCXHzA"></div>
+                                 data-yt-id="K9zSh9gum8g"
+                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 5"
+                                 data-yt-desc="คลิปวิดีโอประกอบผลงานหัวข้อที่ 5 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                 data-yt-url="https://youtu.be/K9zSh9gum8g?si=n4HR9PdgFxlaoXgJ"></div>
                         </div>
                     </div>
-                </div>
-            </article>
+                </article>
 
-            <!-- Topic 4 + 2 Facebook Reel Action Buttons -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 4 — คลิปสั้นและ Reels
-                    </span>
-                    <span class="text-[11px] opacity-60">ARCHIVE #04</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/1kRm7SZGcI6bOuEhniqTQDCKflxFeZOgF"
-                     onerror="this.src='https://placehold.co/1280x720/ede9fe/0f172a?text=Award+Topic+04'"
-                     alt="Award Topic 4" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-3">
-                    <a href="https://www.facebook.com/reel/1198961061692492/" target="_blank" rel="noopener noreferrer" class="reel-btn">
-                        <i class="fa-brands fa-facebook"></i>
-                        <span>คลิกดูวิดีโอ Reel #1</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                    <a href="https://www.facebook.com/reel/1208453320404233" target="_blank" rel="noopener noreferrer" class="reel-btn">
-                        <i class="fa-brands fa-facebook"></i>
-                        <span>คลิกดูวิดีโอ Reel #2</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Topic 5 + 1 YouTube Video Preview Card -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 5 — ผลงานเด่นเพิ่มเติม
-                    </span>
-                    <span class="text-[11px] opacity-60">ARCHIVE #05</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/1Cxfzs96G7R8SXaifM_83Cgw-ilXw-z6Q"
-                     onerror="this.src='https://placehold.co/1280x720/fef3c7/0f172a?text=Award+Topic+05'"
-                     alt="Award Topic 5" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15">
-                    <div class="max-w-xl mx-auto space-y-2.5">
-                        <div class="text-xs font-semibold opacity-75 flex items-center gap-2">
-                            <i class="fa-brands fa-youtube text-rose-500"></i>
-                            <span>วิดีโอประกอบหัวข้อที่ 5</span>
-                        </div>
-                        <div class="js-yt-facade-slot"
-                             data-yt-id="K9zSh9gum8g"
-                             data-yt-title="วิดีโอประกอบหัวข้อที่ 5"
-                             data-yt-desc="คลิปวิดีโอประกอบผลงานหัวข้อที่ 5 กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                             data-yt-url="https://youtu.be/K9zSh9gum8g?si=n4HR9PdgFxlaoXgJ"></div>
+                <!-- NEW TOPIC CARD: ARCHIVE #06 -->
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-award mr-1.5"></i>หัวข้อที่ 6 — แฟ้มผลงานเพิ่มเติม
+                        </span>
+                        <span class="text-[11px] opacity-60">ARCHIVE #06</span>
                     </div>
-                </div>
-            </article>
-        </div>
-
-        <!-- LUXURY SUMMARY: รวมรางวัลที่เคยได้ -->
-        <section class="luxury-awards-panel p-6 sm:p-10 space-y-6">
-            <div class="text-center space-y-2 border-b border-amber-400/25 pb-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-400 bg-amber-500/10 border border-amber-400/30">
-                    <i class="fa-solid fa-crown"></i> HONOR ROLL
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold luxury-gold-text">รวมรางวัลที่เคยได้</h2>
-                <p class="text-xs sm:text-sm opacity-75">สรุปรางวัลและเกียรติยศทั้งหมดในแฟ้มสะสมผลงานของกิตติทัต ชิมเรือง</p>
+                    <img data-gdrive-id="1TPIzUO2LxWHEDKSXPHVBk5gJ_9wucDjc"
+                         onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Award+Topic+06'"
+                         alt="Award Topic 6" class="award-full-img">
+                </article>
             </div>
 
-            <div class="grid grid-cols-1 gap-3 text-xs sm:text-sm">
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">1</span>
-                    <p class="leading-relaxed">รางวัล บุคคลต้นแบบจิตอาสาคุณาธร สาขาเทคโนโลยีและการสื่อสาร ประจำปี 2567</p>
+            <!-- LUXURY SUMMARY: รวมรางวัลที่เคยได้ -->
+            <section class="luxury-awards-panel p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-2 border-b border-amber-400/25 pb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-[0.2em] uppercase text-amber-400 bg-amber-500/10 border border-amber-400/30">
+                        <i class="fa-solid fa-crown"></i> HONOR ROLL
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold luxury-gold-text">รวมรางวัลที่เคยได้</h2>
+                    <p class="text-xs sm:text-sm opacity-75">สรุปรางวัลและเกียรติยศทั้งหมดในแฟ้มสะสมผลงานของกิตติทัต ชิมเรือง</p>
                 </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">2</span>
-                    <p class="leading-relaxed">รางวัล บุคคลต้นแบบจิตอาสาคุณาธร สาขาเทคโนโลยีและการสื่อสาร ประจำปี 2568</p>
-                </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">3</span>
-                    <p class="leading-relaxed">รางวัล “เหรียญทอง รองชนะเลิศ อันดับ 1 ” ในระดับภาค การแข่งขันทักษะทางวิชาการทักษะทางคอมพิวเตอร์ ประเภทการสร้าง Webpage ระดับชั้นมัธยมศึกษาตอนปลาย</p>
-                </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">4</span>
-                    <p class="leading-relaxed">รางวัล “เหรียญเงิน ” ระดับประเทศ การแข่งขันทักษะทางวิชาการทักษะทางคอมพิวเตอร์ ประเภทการสร้าง Webpage ระดับชั้นมัธยมศึกษาตอนปลาย</p>
-                </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">5</span>
-                    <p class="leading-relaxed">รางวัลคลิปวิดีโอสั้น “รองชนะเลิศอันดับ 1” รอบประชาชน ระดับประเทศ การประกวดสื่อสร้างสรรค์เพื่อรณรงค์ให้ผู้บริโภคเสพโฆษณาอย่างมีสติ คณะกรรมการคุ้มครองผู้บริโภค (สคบ.)</p>
-                </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">6</span>
-                    <p class="leading-relaxed">รางวัล รองชนะเลิศอันดับ 1 โครงการประกวดเรื่องสั้นวิทยาศาสตร์ รางวัลช่อศรีตรัง คณะวิทยาศาสตร์ ครั้งที่ 11 มหาวิทยาลัยสงขลานครินทร์</p>
-                </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">7</span>
-                    <p class="leading-relaxed">รางวัล รองชมเชยอันดับ 1 โครงการประกวดเรื่องสั้นวิทยาศาสตร์ รางวัลช่อศรีตรัง คณะวิทยาศาสตร์ ครั้งที่ 12 มหาวิทยาลัยสงขลานครินทร์</p>
-                </div>
-                <div class="luxury-award-row">
-                    <span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">8</span>
-                    <p class="leading-relaxed">รางวัล รองชนะเลิศอันดับ 1 การแข่งขันศิลปหัตถกรรมนักเรียนครั้งที่ 71 สาระสังคมศึกษา หนังสั้นคุณธรรม ระดับเขตพื้นที่การศึกษา สพม.13</p>
-                </div>
-            </div>
 
-            <div class="pt-2 flex justify-center">
-                <button type="button" data-page="home" data-scroll="#home-top"
-                        class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    <span>กลับสู่หน้าหลัก (HOME)</span>
-                </button>
-            </div>
-        </section>
+                <div class="grid grid-cols-1 gap-3 text-xs sm:text-sm">
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">1</span><p class="leading-relaxed">รางวัล บุคคลต้นแบบจิตอาสาคุณาธร สาขาเทคโนโลยีและการสื่อสาร ประจำปี 2567</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">2</span><p class="leading-relaxed">รางวัล บุคคลต้นแบบจิตอาสาคุณาธร สาขาเทคโนโลยีและการสื่อสาร ประจำปี 2568</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">3</span><p class="leading-relaxed">รางวัล “เหรียญทอง รองชนะเลิศ อันดับ 1 ” ในระดับภาค การแข่งขันทักษะทางวิชาการทักษะทางคอมพิวเตอร์ ประเภทการสร้าง Webpage ระดับชั้นมัธยมศึกษาตอนปลาย</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">4</span><p class="leading-relaxed">รางวัล “เหรียญเงิน ” ระดับประเทศ การแข่งขันทักษะทางวิชาการทักษะทางคอมพิวเตอร์ ประเภทการสร้าง Webpage ระดับชั้นมัธยมศึกษาตอนปลาย</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">5</span><p class="leading-relaxed">รางวัลคลิปวิดีโอสั้น “รองชนะเลิศอันดับ 1” รอบประชาชน ระดับประเทศ การประกวดสื่อสร้างสรรค์เพื่อรณรงค์ให้ผู้บริโภคเสพโฆษณาอย่างมีสติ คณะกรรมการคุ้มครองผู้บริโภค (สคบ.)</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">6</span><p class="leading-relaxed">รางวัล รองชนะเลิศอันดับ 1 โครงการประกวดเรื่องสั้นวิทยาศาสตร์ รางวัลช่อศรีตรัง คณะวิทยาศาสตร์ ครั้งที่ 11 มหาวิทยาลัยสงขลานครินทร์</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">7</span><p class="leading-relaxed">รางวัล รองชมเชยอันดับ 1 โครงการประกวดเรื่องสั้นวิทยาศาสตร์ รางวัลช่อศรีตรัง คณะวิทยาศาสตร์ ครั้งที่ 12 มหาวิทยาลัยสงขลานครินทร์</p></div>
+                    <div class="luxury-award-row"><span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-400 font-bold flex items-center justify-center shrink-0">8</span><p class="leading-relaxed">รางวัล รองชนะเลิศอันดับ 1 การแข่งขันศิลปหัตถกรรมนักเรียนครั้งที่ 71 สาระสังคมศึกษา หนังสั้นคุณธรรม ระดับเขตพื้นที่การศึกษา สพม.13</p></div>
+                </div>
+
+                <div class="pt-2 flex justify-center">
+                    <button type="button" data-page="home" data-scroll="#home-top"
+                            class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>กลับสู่หน้าหลัก (HOME)</span>
+                    </button>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -1399,7 +1352,6 @@
     <main id="page-activities" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="activities-top"></div>
 
-        <!-- UNIFIED FULL-BLEED ACTIVITIES HERO BANNER + MARQUEE -->
         <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
             <div class="hero-perspective">
                 <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
@@ -1409,7 +1361,8 @@
                         <span class="online-dot"></span>
                         <span>ACTIVITIES ONLINE</span>
                     </div>
-                    <img src="https://lh3.googleusercontent.com/d/1PlZ0gBFa2kWzCNrUQmFMrJ7ukOJqnyfZ"
+                    <!-- UPDATED ACTIVITIES HERO BANNER -->
+                    <img data-gdrive-id="1At3zmS8adiSF3SVjSfTgpwj8I9eZT8SP"
                          onerror="this.src='https://placehold.co/1200x400/bae6fd/0f172a?text=KT+ARCHIVES+ACTIVITIES'"
                          alt="KT ARCHIVES Activities Hero Banner"
                          class="w-full h-full object-cover">
@@ -1417,7 +1370,7 @@
             </div>
             <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                    <img data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES"
                          class="marquee-logo-frameless">
@@ -1437,7 +1390,6 @@
         </section>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-            <!-- CAPSULE NAVIGATION BAR (ACTIVITIES — BELOW HERO + MARQUEE) -->
             <nav aria-label="Activities Navigation" class="w-full flex justify-center">
                 <div class="pill-nav-rail no-scrollbar">
                     <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
@@ -1456,74 +1408,75 @@
                 </div>
             </nav>
 
-            <!-- 5 FULL-WIDTH ACTIVITIES TOPIC CARDS -->
             <div class="space-y-7">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 1 — กิจกรรมและโครงการ
-                    </span>
-                    <span class="text-[11px] opacity-60">ACTIVITY #01</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/15SnS99hGXoL9YQLY6BakQ7ZLYQjoe45h"
-                     onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Activity+Topic+01'"
-                     alt="Activity Topic 1" class="award-full-img">
-            </article>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 1 — กิจกรรมและโครงการ
+                        </span>
+                        <span class="text-[11px] opacity-60">ACTIVITY #01</span>
+                    </div>
+                    <img data-gdrive-id="15SnS99hGXoL9YQLY6BakQ7ZLYQjoe45h"
+                         onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Activity+Topic+01'"
+                         alt="Activity Topic 1" class="award-full-img">
+                </article>
 
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 2 — การประชุมและเวทีแลกเปลี่ยน
-                    </span>
-                    <span class="text-[11px] opacity-60">ACTIVITY #02</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/1T8xODkYwcEmRMO2a6GgvkwP4xXq7tnta"
-                     onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Activity+Topic+02'"
-                     alt="Activity Topic 2" class="award-full-img">
-            </article>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 2 — การประชุมและเวทีแลกเปลี่ยน
+                        </span>
+                        <span class="text-[11px] opacity-60">ACTIVITY #02</span>
+                    </div>
+                    <img data-gdrive-id="1T8xODkYwcEmRMO2a6GgvkwP4xXq7tnta"
+                         onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Activity+Topic+02'"
+                         alt="Activity Topic 2" class="award-full-img">
+                </article>
 
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 3 — จิตอาสาและผู้นำเยาวชน
-                    </span>
-                    <span class="text-[11px] opacity-60">ACTIVITY #03</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/1QO50CsXxUF7slXVx_aClLt6IM0Ndl8Lw"
-                     onerror="this.src='https://placehold.co/1280x720/dbeafe/0f172a?text=Activity+Topic+03'"
-                     alt="Activity Topic 3" class="award-full-img">
-            </article>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 3 — จิตอาสาและผู้นำเยาวชน
+                        </span>
+                        <span class="text-[11px] opacity-60">ACTIVITY #03</span>
+                    </div>
+                    <img data-gdrive-id="1QO50CsXxUF7slXVx_aClLt6IM0Ndl8Lw"
+                         onerror="this.src='https://placehold.co/1280x720/dbeafe/0f172a?text=Activity+Topic+03'"
+                         alt="Activity Topic 3" class="award-full-img">
+                </article>
 
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 4 — งานสร้างสรรค์และกองถ่าย
-                    </span>
-                    <span class="text-[11px] opacity-60">ACTIVITY #04</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/19WiXCU2rm5F7jf2pSb1CGr2S44LXDGr4"
-                     onerror="this.src='https://placehold.co/1280x720/ede9fe/0f172a?text=Activity+Topic+04'"
-                     alt="Activity Topic 4" class="award-full-img">
-            </article>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 4 — งานสร้างสรรค์และกองถ่าย
+                        </span>
+                        <span class="text-[11px] opacity-60">ACTIVITY #04</span>
+                    </div>
+                    <img data-gdrive-id="19WiXCU2rm5F7jf2pSb1CGr2S44LXDGr4"
+                         onerror="this.src='https://placehold.co/1280x720/ede9fe/0f172a?text=Activity+Topic+04'"
+                         alt="Activity Topic 4" class="award-full-img">
+                </article>
 
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 5 — บันทึกความทรงจำเพิ่มเติม
-                    </span>
-                    <span class="text-[11px] opacity-60">ACTIVITY #05</span>
-                </div>
-                <img src="https://lh3.googleusercontent.com/d/14EYB9uWWeEyol8b2EEWpvdyf_t_biRP9"
-                     onerror="this.src='https://placehold.co/1280x720/fef3c7/0f172a?text=Activity+Topic+05'"
-                     alt="Activity Topic 5" class="award-full-img">
-            </article>
-        </div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>หัวข้อที่ 5 — บันทึกความทรงจำเพิ่มเติม
+                        </span>
+                        <span class="text-[11px] opacity-60">ACTIVITY #05</span>
+                    </div>
+                    <img data-gdrive-id="14EYB9uWWeEyol8b2EEWpvdyf_t_biRP9"
+                         onerror="this.src='https://placehold.co/1280x720/fef3c7/0f172a?text=Activity+Topic+05'"
+                         alt="Activity Topic 5" class="award-full-img">
+                </article>
+            </div>
 
-        <div class="pt-2 flex justify-center">
-            <button type="button" data-page="home" data-scroll="#home-top"
-                    class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>กลับสู่หน้าหลัก (HOME)</span>
-            </button>
-        </div>
+            <div class="pt-2 flex justify-center">
+                <button type="button" data-page="home" data-scroll="#home-top"
+                        class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับสู่หน้าหลัก (HOME)</span>
+                </button>
+            </div>
         </div>
     </main>
 
@@ -1533,7 +1486,6 @@
     <main id="page-design" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="design-top"></div>
 
-        <!-- UNIFIED FULL-BLEED DESIGN HERO BANNER + MARQUEE -->
         <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
             <div class="hero-perspective">
                 <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
@@ -1543,7 +1495,7 @@
                         <span class="online-dot"></span>
                         <span>DESIGN ONLINE</span>
                     </div>
-                    <img src="https://lh3.googleusercontent.com/d/1ieRw-oggU3kLt2SWeB7Qv9f9sm5RaPvt"
+                    <img data-gdrive-id="1ieRw-oggU3kLt2SWeB7Qv9f9sm5RaPvt"
                          onerror="this.src='https://placehold.co/1200x400/fbcfe8/0f172a?text=KT+ARCHIVES+DESIGN'"
                          alt="KT ARCHIVES Design Hero Banner"
                          class="w-full h-full object-cover">
@@ -1551,7 +1503,7 @@
             </div>
             <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                    <img data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES"
                          class="marquee-logo-frameless">
@@ -1571,7 +1523,6 @@
         </section>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-            <!-- CAPSULE NAVIGATION BAR (DESIGN — BELOW HERO + MARQUEE) -->
             <nav aria-label="Design Navigation" class="w-full flex justify-center">
                 <div class="pill-nav-rail no-scrollbar">
                     <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
@@ -1590,27 +1541,28 @@
                 </div>
             </nav>
 
-            <!-- PRESENTATION BOARD FRAME FOR DESIGN SHEET -->
-            <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
-                    <i class="fa-solid fa-palette mr-1.5"></i>รวมผลงานออกแบบกราฟิกและสื่อสร้างสรรค์ (DESIGN SHEET)
-                </span>
-                <span class="text-[11px] opacity-60">DESIGN #01</span>
-            </div>
-            <div class="overflow-hidden rounded-[18px] bg-white dark:bg-slate-950/60 border border-slate-200/50 dark:border-slate-800">
-                <img src="https://lh3.googleusercontent.com/d/1cSZbOl4Q0C5yA0JCXyRWdELbyBhgtoi2"
-                     onerror="this.src='https://placehold.co/1280x960/f1f5f9/0f172a?text=KT+ARCHIVES+DESIGN+SHEET'"
-                     alt="KT ARCHIVES Design Sheet"
-                     class="w-full h-auto block object-contain">
-            </div>
-        </section>
+            <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40 space-y-3">
+                <div class="px-2 py-1 border-b border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                        <i class="fa-solid fa-palette mr-1.5"></i>รวมผลงานออกแบบกราฟิกและสื่อสร้างสรรค์ (DESIGN SHEET)
+                    </span>
+                    <span class="text-[11px] opacity-60">DESIGN #01</span>
+                </div>
+                <div class="overflow-hidden rounded-[18px] bg-white dark:bg-slate-950/60 border border-slate-200/50 dark:border-slate-800">
+                    <img data-gdrive-id="1cSZbOl4Q0C5yA0JCXyRWdELbyBhgtoi2"
+                         onerror="this.src='https://placehold.co/1280x960/f1f5f9/0f172a?text=KT+ARCHIVES+DESIGN+SHEET'"
+                         alt="KT ARCHIVES Design Sheet"
+                         class="w-full h-auto block object-contain">
+                </div>
+            </section>
 
-        <div class="pt-2 flex justify-center">
-            <button type="button" data-page="home" data-scroll="#home-top"
-                    class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>กลับสู่หน้าหลัก (HOME)</span>
-            </button>
-        </div>
+            <div class="pt-2 flex justify-center">
+                <button type="button" data-page="home" data-scroll="#home-top"
+                        class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับสู่หน้าหลัก (HOME)</span>
+                </button>
+            </div>
         </div>
     </main>
 
@@ -1620,7 +1572,6 @@
     <main id="page-gallery" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="gallery-top"></div>
 
-        <!-- UNIFIED FULL-BLEED GALLERY HERO BANNER + MARQUEE -->
         <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
             <div class="hero-perspective">
                 <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none bg-gradient-to-br from-sky-200 to-pink-200">
@@ -1630,7 +1581,7 @@
                         <span class="online-dot"></span>
                         <span>GALLERY ONLINE</span>
                     </div>
-                    <img src="https://lh3.googleusercontent.com/d/1yswnAPvLwIGvrLY5NVZpHFVpOJuCqMvP"
+                    <img data-gdrive-id="1yswnAPvLwIGvrLY5NVZpHFVpOJuCqMvP"
                          onerror="this.style.opacity='0'"
                          alt="KT ARCHIVES Gallery Hero Banner"
                          class="w-full h-full object-cover">
@@ -1638,7 +1589,7 @@
             </div>
             <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                    <img data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES"
                          class="marquee-logo-frameless">
@@ -1658,7 +1609,6 @@
         </section>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-            <!-- CAPSULE NAVIGATION BAR (GALLERY — BELOW HERO + MARQUEE) -->
             <nav aria-label="Gallery Navigation" class="w-full flex justify-center">
                 <div class="pill-nav-rail no-scrollbar">
                     <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
@@ -1677,27 +1627,28 @@
                 </div>
             </nav>
 
-            <!-- PRESENTATION BOARD FRAME FOR GALLERY -->
-            <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40">
-                    <i class="fa-solid fa-camera-retro mr-1.5"></i>รวมภาพถ่ายและแกลเลอรีผลงาน (GALLERY)
-                </span>
-                <span class="text-[11px] opacity-60">GALLERY #01</span>
-            </div>
-            <div class="overflow-hidden rounded-[18px] bg-gradient-to-br from-sky-200 to-pink-200 border border-slate-200/50 dark:border-slate-800 min-h-[260px]">
-                <img src="https://lh3.googleusercontent.com/d/1ksIH00jbR7Q-09iahYvuX3QEj0-D_-bK"
-                     onerror="this.style.opacity='0'"
-                     alt="KT ARCHIVES Gallery Sheet"
-                     class="w-full h-auto block object-contain">
-            </div>
-        </section>
+            <section class="w-full rounded-[24px] p-3 sm:p-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40 space-y-3">
+                <div class="px-2 py-1 border-b border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                        <i class="fa-solid fa-camera-retro mr-1.5"></i>รวมภาพถ่ายและแกลเลอรีผลงาน (GALLERY)
+                    </span>
+                    <span class="text-[11px] opacity-60">GALLERY #01</span>
+                </div>
+                <div class="overflow-hidden rounded-[18px] bg-gradient-to-br from-sky-200 to-pink-200 border border-slate-200/50 dark:border-slate-800 min-h-[260px]">
+                    <img data-gdrive-id="1ksIH00jbR7Q-09iahYvuX3QEj0-D_-bK"
+                         onerror="this.style.opacity='0'"
+                         alt="KT ARCHIVES Gallery Sheet"
+                         class="w-full h-auto block object-contain">
+                </div>
+            </section>
 
-        <div class="pt-2 flex justify-center">
-            <button type="button" data-page="home" data-scroll="#home-top"
-                    class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>กลับสู่หน้าหลัก (HOME)</span>
-            </button>
-        </div>
+            <div class="pt-2 flex justify-center">
+                <button type="button" data-page="home" data-scroll="#home-top"
+                        class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับสู่หน้าหลัก (HOME)</span>
+                </button>
+            </div>
         </div>
     </main>
 
@@ -1707,7 +1658,6 @@
     <main id="page-video" class="app-page hidden flex-1 w-full pt-0 pb-5 sm:pb-7 space-y-6 sm:space-y-8">
         <div id="video-top"></div>
 
-        <!-- UNIFIED FULL-BLEED VIDEO HERO BANNER + MARQUEE -->
         <section class="w-full rounded-none border-0 shadow-none overflow-hidden !mt-0">
             <div class="hero-perspective">
                 <div class="hero-banner-card js-hero-tilt w-full relative rounded-none border-0 shadow-none">
@@ -1725,7 +1675,7 @@
             </div>
             <div class="hero-unified-marquee border-t border-b border-white/10 rounded-none shadow-none">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-3 overflow-hidden">
-                    <img src="https://lh3.googleusercontent.com/d/1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
+                    <img data-gdrive-id="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          data-logo-fallback="1Ci2O9aPSeQyIZVpeyYAuU6Y0wGC6kd-1"
                          alt="KT ARCHIVES"
                          class="marquee-logo-frameless">
@@ -1745,7 +1695,6 @@
         </section>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-            <!-- CAPSULE NAVIGATION BAR (VIDEO — BELOW HERO + MARQUEE) -->
             <nav aria-label="Video Navigation" class="w-full flex justify-center">
                 <div class="pill-nav-rail no-scrollbar">
                     <button type="button" class="pill-nav-menu-btn js-menu-quick-btn">
@@ -1764,151 +1713,146 @@
                 </div>
             </nav>
 
-            <!-- 6 FULL-WIDTH VIDEO TOPIC CARDS -->
             <div class="space-y-7">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 1 — ผลงานวิดีโอ
-                    </span>
-                    <span class="text-[11px] opacity-60">VIDEO #01</span>
-                </div>
-                <img data-gdrive-id="116uBmMBjqYyDW0teupciNe9oQ0ReAiCl"
-                     onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Video+Topic+01'"
-                     alt="Video Topic 1" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15">
-                    <div class="max-w-xl mx-auto">
-                        <div class="js-yt-facade-slot"
-                             data-yt-id="T55QNavEb1E"
-                             data-yt-title="วิดีโอประกอบหัวข้อที่ 1"
-                             data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                             data-yt-url="https://youtu.be/T55QNavEb1E?si=0BbpjBrQSnL4ynEm"></div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 1 — ผลงานวิดีโอ
+                        </span>
+                        <span class="text-[11px] opacity-60">VIDEO #01</span>
                     </div>
-                </div>
-            </article>
-
-            <!-- Topic 2 -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 2 — สื่อสร้างสรรค์และวิดีโอ
-                    </span>
-                    <span class="text-[11px] opacity-60">VIDEO #02</span>
-                </div>
-                <img data-gdrive-id="1aBWvK1rH7p-JQII35TtXxnyXOuLJ2lMy"
-                     onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Video+Topic+02'"
-                     alt="Video Topic 2" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15">
-                    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="js-yt-facade-slot"
-                             data-yt-id="b1LmESshlDc"
-                             data-yt-title="วิดีโอประกอบหัวข้อที่ 2 (#1)"
-                             data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                             data-yt-url="https://youtu.be/b1LmESshlDc?si=IOiHqi9oEqp8Yluv"></div>
-                        <div class="js-yt-facade-slot"
-                             data-yt-id="hJhhzdN5IO4"
-                             data-yt-title="วิดีโอประกอบหัวข้อที่ 2 (#2)"
-                             data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                             data-yt-url="https://youtu.be/hJhhzdN5IO4?si=8nYVFy2Wl8SCXHzA"></div>
+                    <img data-gdrive-id="116uBmMBjqYyDW0teupciNe9oQ0ReAiCl"
+                         onerror="this.src='https://placehold.co/1280x720/e0f2fe/0f172a?text=Video+Topic+01'"
+                         alt="Video Topic 1" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15">
+                        <div class="max-w-xl mx-auto">
+                            <div class="js-yt-facade-slot"
+                                 data-yt-id="T55QNavEb1E"
+                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 1"
+                                 data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                 data-yt-url="https://youtu.be/T55QNavEb1E?si=0BbpjBrQSnL4ynEm"></div>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
 
-            <!-- Topic 3 -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 3 — คลิปสั้นและ Reels
-                    </span>
-                    <span class="text-[11px] opacity-60">VIDEO #03</span>
-                </div>
-                <img data-gdrive-id="1kRm7SZGcI6bOuEhniqTQDCKflxFeZOgF"
-                     onerror="this.src='https://placehold.co/1280x720/ede9fe/0f172a?text=Video+Topic+03'"
-                     alt="Video Topic 3" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-3">
-                    <a href="https://www.facebook.com/reel/1198961061692492/" target="_blank" rel="noopener noreferrer" class="reel-btn">
-                        <i class="fa-brands fa-facebook"></i>
-                        <span>คลิกดูวิดีโอ Reel #1</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                    <a href="https://www.facebook.com/reel/1208453320404233" target="_blank" rel="noopener noreferrer" class="reel-btn">
-                        <i class="fa-brands fa-facebook"></i>
-                        <span>คลิกดูวิดีโอ Reel #2</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                </div>
-            </article>
-
-            <!-- Topic 4 -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 4 — YouTube &amp; TikTok
-                    </span>
-                    <span class="text-[11px] opacity-60">VIDEO #04</span>
-                </div>
-                <img data-gdrive-id="1Cxfzs96G7R8SXaifM_83Cgw-ilXw-z6Q"
-                     onerror="this.src='https://placehold.co/1280x720/fef3c7/0f172a?text=Video+Topic+04'"
-                     alt="Video Topic 4" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15 space-y-4">
-                    <div class="max-w-xl mx-auto">
-                        <div class="js-yt-facade-slot"
-                             data-yt-id="K9zSh9gum8g"
-                             data-yt-title="วิดีโอประกอบหัวข้อที่ 4 (YouTube)"
-                             data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
-                             data-yt-url="https://youtu.be/K9zSh9gum8g?si=n4HR9PdgFxlaoXgJ"></div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 2 — สื่อสร้างสรรค์และวิดีโอ
+                        </span>
+                        <span class="text-[11px] opacity-60">VIDEO #02</span>
                     </div>
-                    <div class="flex justify-center">
-                        <a href="https://www.tiktok.com/@kunteestory/video/7587695184071216392?is_from_webapp=1&sender_device=pc&web_id=7587599084673205767" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 border border-white/20 shadow-lg transition">
-                            <i class="fa-brands fa-tiktok"></i>
-                            <span>คลิกดูวิดีโอบน TikTok</span>
+                    <img data-gdrive-id="1aBWvK1rH7p-JQII35TtXxnyXOuLJ2lMy"
+                         onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Video+Topic+02'"
+                         alt="Video Topic 2" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15">
+                        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="js-yt-facade-slot"
+                                 data-yt-id="b1LmESshlDc"
+                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 2 (#1)"
+                                 data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                 data-yt-url="https://youtu.be/b1LmESshlDc?si=IOiHqi9oEqp8Yluv"></div>
+                            <div class="js-yt-facade-slot"
+                                 data-yt-id="hJhhzdN5IO4"
+                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 2 (#2)"
+                                 data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                 data-yt-url="https://youtu.be/hJhhzdN5IO4?si=8nYVFy2Wl8SCXHzA"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 3 — คลิปสั้นและ Reels
+                        </span>
+                        <span class="text-[11px] opacity-60">VIDEO #03</span>
+                    </div>
+                    <img data-gdrive-id="1kRm7SZGcI6bOuEhniqTQDCKflxFeZOgF"
+                         onerror="this.src='https://placehold.co/1280x720/ede9fe/0f172a?text=Video+Topic+03'"
+                         alt="Video Topic 3" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15 flex flex-wrap items-center justify-center gap-3">
+                        <a href="https://www.facebook.com/reel/1198961061692492/" target="_blank" rel="noopener noreferrer" class="reel-btn">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>คลิกดูวิดีโอ Reel #1</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        <a href="https://www.facebook.com/reel/1208453320404233" target="_blank" rel="noopener noreferrer" class="reel-btn">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>คลิกดูวิดีโอ Reel #2</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                         </a>
                     </div>
-                </div>
-            </article>
+                </article>
 
-            <!-- Topic 5 -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 5 — คลิปสั้น Facebook Reel
-                    </span>
-                    <span class="text-[11px] opacity-60">VIDEO #05</span>
-                </div>
-                <img data-gdrive-id="1_w-OpldlEeBBOKIi0VQ3a7shP6w2IX-2"
-                     onerror="this.src='https://placehold.co/1280x720/dbeafe/0f172a?text=Video+Topic+05'"
-                     alt="Video Topic 5" class="award-full-img">
-                <div class="p-4 sm:p-6 border-t border-white/15 flex justify-center">
-                    <a href="https://www.facebook.com/reel/624289019927073" target="_blank" rel="noopener noreferrer" class="reel-btn">
-                        <i class="fa-brands fa-facebook"></i>
-                        <span>คลิกดูวิดีโอ Reel</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                </div>
-            </article>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 4 — YouTube &amp; TikTok
+                        </span>
+                        <span class="text-[11px] opacity-60">VIDEO #04</span>
+                    </div>
+                    <img data-gdrive-id="1Cxfzs96G7R8SXaifM_83Cgw-ilXw-z6Q"
+                         onerror="this.src='https://placehold.co/1280x720/fef3c7/0f172a?text=Video+Topic+04'"
+                         alt="Video Topic 4" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15 space-y-4">
+                        <div class="max-w-xl mx-auto">
+                            <div class="js-yt-facade-slot"
+                                 data-yt-id="K9zSh9gum8g"
+                                 data-yt-title="วิดีโอประกอบหัวข้อที่ 4 (YouTube)"
+                                 data-yt-desc="กดเพื่อดูตัวอย่างหรือเปิดรับชมบน YouTube"
+                                 data-yt-url="https://youtu.be/K9zSh9gum8g?si=n4HR9PdgFxlaoXgJ"></div>
+                        </div>
+                        <div class="flex justify-center">
+                            <a href="https://www.tiktok.com/@kunteestory/video/7587695184071216392?is_from_webapp=1&sender_device=pc&web_id=7587599084673205767" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 border border-white/20 shadow-lg transition">
+                                <i class="fa-brands fa-tiktok"></i>
+                                <span>คลิกดูวิดีโอบน TikTok</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-            <!-- Topic 6 -->
-            <article class="award-topic-card">
-                <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
-                        <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 6 — ผลงานวิดีโอเพิ่มเติม
-                    </span>
-                    <span class="text-[11px] opacity-60">VIDEO #06</span>
-                </div>
-                <img data-gdrive-id="1tGQWfmoURDE3vqDxQtED3PwEIjSCtFXE"
-                     onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Video+Topic+06'"
-                     alt="Video Topic 6" class="award-full-img">
-            </article>
-        </div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 5 — คลิปสั้น Facebook Reel
+                        </span>
+                        <span class="text-[11px] opacity-60">VIDEO #05</span>
+                    </div>
+                    <img data-gdrive-id="1_w-OpldlEeBBOKIi0VQ3a7shP6w2IX-2"
+                         onerror="this.src='https://placehold.co/1280x720/dbeafe/0f172a?text=Video+Topic+05'"
+                         alt="Video Topic 5" class="award-full-img">
+                    <div class="p-4 sm:p-6 border-t border-white/15 flex justify-center">
+                        <a href="https://www.facebook.com/reel/624289019927073" target="_blank" rel="noopener noreferrer" class="reel-btn">
+                            <i class="fa-brands fa-facebook"></i>
+                            <span>คลิกดูวิดีโอ Reel</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </article>
 
-        <div class="pt-2 flex justify-center">
-            <button type="button" data-page="home" data-scroll="#home-top"
-                    class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>กลับสู่หน้าหลัก (HOME)</span>
-            </button>
-        </div>
+                <article class="award-topic-card">
+                    <div class="px-5 py-3.5 border-b border-white/20 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase pastel-rgb-text">
+                            <i class="fa-solid fa-clapperboard mr-1.5"></i>หัวข้อที่ 6 — ผลงานวิดีโอเพิ่มเติม
+                        </span>
+                        <span class="text-[11px] opacity-60">VIDEO #06</span>
+                    </div>
+                    <img data-gdrive-id="1tGQWfmoURDE3vqDxQtED3PwEIjSCtFXE"
+                         onerror="this.src='https://placehold.co/1280x720/fce7f3/0f172a?text=Video+Topic+06'"
+                         alt="Video Topic 6" class="award-full-img">
+                </article>
+            </div>
+
+            <div class="pt-2 flex justify-center">
+                <button type="button" data-page="home" data-scroll="#home-top"
+                        class="js-page-trigger inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-slate-900 hover:bg-sky-300 transition cursor-pointer shadow">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับสู่หน้าหลัก (HOME)</span>
+                </button>
+            </div>
         </div>
     </main>
 
@@ -1945,7 +1889,7 @@
     <div id="adminModal" class="modal-backdrop fixed inset-0 z-[75] hidden items-center justify-center p-4">
         <div class="modal-panel w-full max-w-md overflow-hidden">
             <div class="relative h-40 w-full overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/d/16NTxH3qhb_46de1Y58yCizmesNX7brwn"
+                <img data-gdrive-id="16NTxH3qhb_46de1Y58yCizmesNX7brwn"
                      onerror="this.src='https://placehold.co/600x220/93c5fd/0f172a?text=KT+ARCHIVES'"
                      alt="Admin Banner" class="w-full h-full object-cover">
                 <button id="closeAdminBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition">
@@ -1994,7 +1938,7 @@
     <div id="treasuryModal" class="modal-backdrop fixed inset-0 z-[75] hidden items-center justify-center p-4">
         <div class="modal-panel w-full max-w-md overflow-hidden">
             <div class="relative h-40 w-full overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/d/16NTxH3qhb_46de1Y58yCizmesNX7brwn"
+                <img data-gdrive-id="16NTxH3qhb_46de1Y58yCizmesNX7brwn"
                      onerror="this.src='https://placehold.co/600x220/93c5fd/0f172a?text=TREASURY'"
                      alt="Treasury Banner" class="w-full h-full object-cover">
                 <button id="closeTreasuryBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition">
@@ -2043,7 +1987,7 @@
     <div id="settingsModal" class="modal-backdrop fixed inset-0 z-[75] hidden items-center justify-center p-4">
         <div class="modal-panel w-full max-w-md overflow-hidden">
             <div class="relative h-40 w-full overflow-hidden">
-                <img src="https://lh3.googleusercontent.com/d/16NTxH3qhb_46de1Y58yCizmesNX7brwn"
+                <img data-gdrive-id="16NTxH3qhb_46de1Y58yCizmesNX7brwn"
                      onerror="this.src='https://placehold.co/600x220/93c5fd/0f172a?text=KT+ARCHIVES'"
                      alt="Settings Banner" class="w-full h-full object-cover">
                 <button id="closeSettingsBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition">
@@ -2086,7 +2030,6 @@
                     </label>
                 </div>
 
-                <!-- Visitor Counter Card (Starts at 870) -->
                 <div class="modal-setting-card flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-500 dark:text-emerald-400 flex items-center justify-center">
@@ -2102,7 +2045,6 @@
                     </div>
                 </div>
 
-                <!-- Visit Classic Website Button -->
                 <a href="https://sites.google.com/view/kittituttttt/home"
                    target="_blank"
                    rel="noopener noreferrer"
@@ -2193,6 +2135,8 @@
         (function () {
             const ADMIN_REDIRECT = 'https://github.com/JADVADET/KITTITUT-PORT/new/main';
             const TREASURY_REDIRECT = 'https://sites.google.com/view/kittituttttt/treasury/treasury';
+            const GDRIVE_BASE = 'https:' + '//lh3.googleusercontent.com/d/';
+            const GDRIVE_THUMB_BASE = 'https:' + '//drive.google.com/thumbnail?id=';
 
             const videos = [
                 { id: 'hJhhzdN5IO4', title: 'ตัวอย่างคลิปผลงาน #1', desc: 'ผลงานวิดีโอสร้างสรรค์โดยทีมงาน KT ARCHIVES กดเพื่อเปิดรับชมแบบเต็มความคมชัดบน YouTube', url: 'https://www.youtube.com/watch?si=GrrkOtkj1AHZu3Fu&v=hJhhzdN5IO4&feature=youtu.be' },
@@ -2226,12 +2170,18 @@
                 { text: 'ภาพยนตร์สั้น เรื่อง สลับจิต', award: false, isTrophy: false }
             ];
 
-            // Configure safe Google Drive logo fallback (lh3 -> drive.google.com/thumbnail -> hide gracefully)
+            // Dynamically construct all Google Drive image URLs at runtime from data-gdrive-id
+            document.querySelectorAll('img[data-gdrive-id]').forEach((img) => {
+                const id = img.getAttribute('data-gdrive-id');
+                if (id) img.src = GDRIVE_BASE + id;
+            });
+
+            // Configure safe Google Drive logo fallback
             document.querySelectorAll('img[data-gdrive-logo]').forEach((img) => {
                 const fileId = img.getAttribute('data-gdrive-logo');
                 if (!fileId) return;
-                const primaryUrl = `https://lh3.googleusercontent.com/d/${fileId}`;
-                const thumbUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w256`;
+                const primaryUrl = GDRIVE_BASE + fileId;
+                const thumbUrl = GDRIVE_THUMB_BASE + fileId + '&sz=w256';
                 img.onerror = function () {
                     if (!this.dataset.fallbackApplied) {
                         this.dataset.fallbackApplied = '1';
@@ -2241,6 +2191,20 @@
                     }
                 };
                 if (!img.src) img.src = primaryUrl;
+            });
+
+            document.querySelectorAll('img[data-logo-fallback]').forEach((img) => {
+                const driveId = img.getAttribute('data-logo-fallback');
+                if (!driveId) return;
+                img.addEventListener('error', function onLogoError() {
+                    if (!img.dataset.fallbackAttempted) {
+                        img.dataset.fallbackAttempted = '1';
+                        img.src = GDRIVE_THUMB_BASE + driveId + '&sz=w240';
+                    } else {
+                        img.removeEventListener('error', onLogoError);
+                        img.style.display = 'none';
+                    }
+                });
             });
 
             // SPA Page Switcher
@@ -2253,29 +2217,6 @@
             const navBtns = Array.from(document.querySelectorAll('.pill-nav-btn'));
             const dashboardPopup = document.getElementById('dashboardPopup');
 
-            // Populate dynamic Google Drive image sources
-            document.querySelectorAll('img[data-gdrive-id]').forEach((img) => {
-                const id = img.getAttribute('data-gdrive-id');
-                if (id) {
-                    img.src = 'https://lh3.googleusercontent.com/d/' + id;
-                }
-            });
-
-            // Safe fallback chain for Google Drive marquee logos
-            document.querySelectorAll('img[data-logo-fallback]').forEach((img) => {
-                const driveId = img.getAttribute('data-logo-fallback');
-                if (!driveId) return;
-                img.addEventListener('error', function onLogoError() {
-                    if (!img.dataset.fallbackAttempted) {
-                        img.dataset.fallbackAttempted = '1';
-                        img.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w240`;
-                    } else {
-                        img.removeEventListener('error', onLogoError);
-                        img.style.display = 'none';
-                    }
-                });
-            });
-
             function switchPage(pageName, scrollSelector, withWarp = false) {
                 const go = () => {
                     pageHome.classList.add('hidden');
@@ -2285,19 +2226,12 @@
                     if (pageGallery) pageGallery.classList.add('hidden');
                     if (pageVideo) pageVideo.classList.add('hidden');
 
-                    if (pageName === 'award') {
-                        pageAward.classList.remove('hidden');
-                    } else if (pageName === 'activities') {
-                        pageActivities.classList.remove('hidden');
-                    } else if (pageName === 'design' && pageDesign) {
-                        pageDesign.classList.remove('hidden');
-                    } else if (pageName === 'gallery' && pageGallery) {
-                        pageGallery.classList.remove('hidden');
-                    } else if (pageName === 'video' && pageVideo) {
-                        pageVideo.classList.remove('hidden');
-                    } else {
-                        pageHome.classList.remove('hidden');
-                    }
+                    if (pageName === 'award') pageAward.classList.remove('hidden');
+                    else if (pageName === 'activities') pageActivities.classList.remove('hidden');
+                    else if (pageName === 'design' && pageDesign) pageDesign.classList.remove('hidden');
+                    else if (pageName === 'gallery' && pageGallery) pageGallery.classList.remove('hidden');
+                    else if (pageName === 'video' && pageVideo) pageVideo.classList.remove('hidden');
+                    else pageHome.classList.remove('hidden');
 
                     navBtns.forEach((btn) => {
                         const isMatch = btn.dataset.page === pageName && (!scrollSelector || btn.dataset.scroll === scrollSelector);
@@ -2342,7 +2276,7 @@
                 });
             });
 
-            // Video Grid & Shared Facade Preview Helper (Eliminates YouTube Error 153)
+            // Video Grid & Shared Facade Preview Helper
             const videoGrid = document.getElementById('videoGrid');
 
             function openVideoPreviewModal(video) {
@@ -2408,9 +2342,7 @@
                 return wrapper;
             }
 
-            videos.forEach((v) => {
-                videoGrid.appendChild(renderFacadeVideoCard(v, false));
-            });
+            videos.forEach((v) => videoGrid.appendChild(renderFacadeVideoCard(v, false)));
 
             document.querySelectorAll('.js-yt-facade-slot').forEach((slot) => {
                 const videoData = {
@@ -2473,7 +2405,7 @@
             viewport.addEventListener('mouseenter', () => { isPaused = true; });
             viewport.addEventListener('mouseleave', () => { isPaused = false; });
 
-            // Hero 3D Tilt & Sparkles (Shared for All Pages)
+            // Hero 3D Tilt & Sparkles
             document.querySelectorAll('.js-hero-tilt').forEach((heroCard) => {
                 const heroGlare = heroCard.querySelector('.hero-glare');
                 const particlesWrap = heroCard.querySelector('.hero-particles');
@@ -2618,7 +2550,7 @@
             document.getElementById('openSettingsBtn').addEventListener('click', () => { settingsModal.classList.remove('hidden'); settingsModal.classList.add('flex'); });
             document.getElementById('closeSettingsBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); settingsModal.classList.remove('flex'); });
 
-            // Visitor Counter (starts from 870, increments once per session)
+            // Visitor Counter
             (function initVisitorCounter() {
                 const STORAGE_KEY = 'kt_archives_visitors';
                 const SESSION_KEY = 'kt_archives_visited';
@@ -2627,9 +2559,7 @@
                 if (!displayEl) return;
                 try {
                     let count = parseInt(localStorage.getItem(STORAGE_KEY), 10);
-                    if (isNaN(count) || count < BASE_COUNT) {
-                        count = BASE_COUNT;
-                    }
+                    if (isNaN(count) || count < BASE_COUNT) count = BASE_COUNT;
                     if (!sessionStorage.getItem(SESSION_KEY)) {
                         count += 1;
                         sessionStorage.setItem(SESSION_KEY, '1');
@@ -2701,15 +2631,9 @@
             // Treasury Modal
             const treasuryModal = document.getElementById('treasuryModal');
             document.querySelectorAll('.js-open-treasury').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    treasuryModal.classList.remove('hidden');
-                    treasuryModal.classList.add('flex');
-                });
+                btn.addEventListener('click', () => { treasuryModal.classList.remove('hidden'); treasuryModal.classList.add('flex'); });
             });
-            document.getElementById('closeTreasuryBtn').addEventListener('click', () => {
-                treasuryModal.classList.add('hidden');
-                treasuryModal.classList.remove('flex');
-            });
+            document.getElementById('closeTreasuryBtn').addEventListener('click', () => { treasuryModal.classList.add('hidden'); treasuryModal.classList.remove('flex'); });
             document.getElementById('toggleTreasuryPassBtn').addEventListener('click', function () {
                 const passInput = document.getElementById('treasuryPass');
                 const icon = this.querySelector('i');
@@ -2736,25 +2660,39 @@
                 m.addEventListener('click', (e) => { if (e.target === m) { m.classList.add('hidden'); m.classList.remove('flex'); } });
             });
 
-            // Looping LINE Chat Animation
-            const ktChatLog = document.getElementById('ktChatLog');
-            const ktAvatarAnim = document.getElementById('ktAvatarAnim');
-            const ktMsg1 = document.getElementById('ktMsg1');
-            const ktMsg2 = document.getElementById('ktMsg2');
-            const ktMsg3 = document.getElementById('ktMsg3');
-            const ktAllItems = [ktAvatarAnim, ktMsg1, ktMsg2, ktMsg3].filter(Boolean);
+            // Admin Robot Chat Live HH:MM Clock & Looping Pop-In Animation
+            const adminRows = [
+                document.getElementById('adminRow1'),
+                document.getElementById('adminRow2'),
+                document.getElementById('adminRow3')
+            ].filter(Boolean);
+            const adminChatBox = document.getElementById('adminRobotChatBox');
 
-            function runKtChatLoop() {
-                if (!ktChatLog || ktAllItems.length < 4) return;
-                ktAllItems.forEach((el) => el.classList.remove('kt-show', 'kt-chat-fade-out'));
-                void ktChatLog.offsetWidth;
-                setTimeout(() => { ktAvatarAnim.classList.add('kt-show'); ktMsg1.classList.add('kt-show'); }, 300);
-                setTimeout(() => { ktMsg2.classList.add('kt-show'); }, 1800);
-                setTimeout(() => { ktMsg3.classList.add('kt-show'); }, 3400);
-                setTimeout(() => { ktAllItems.forEach((el) => el.classList.add('kt-chat-fade-out')); }, 6900);
-                setTimeout(runKtChatLoop, 8000);
+            function updateAdminLiveTimestamps() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const formatted = `${hh}:${mm}`;
+                document.querySelectorAll('.js-admin-live-time').forEach((el) => {
+                    el.textContent = formatted;
+                });
             }
-            runKtChatLoop();
+            updateAdminLiveTimestamps();
+            setInterval(updateAdminLiveTimestamps, 15000);
+
+            function runAdminRobotChatLoop() {
+                if (!adminChatBox || adminRows.length < 3) return;
+                updateAdminLiveTimestamps();
+                adminRows.forEach((row) => row.classList.remove('is-visible', 'is-fading'));
+                void adminChatBox.offsetWidth;
+
+                setTimeout(() => adminRows[0].classList.add('is-visible'), 260);
+                setTimeout(() => adminRows[1].classList.add('is-visible'), 1650);
+                setTimeout(() => adminRows[2].classList.add('is-visible'), 3150);
+                setTimeout(() => adminRows.forEach((row) => row.classList.add('is-fading')), 6800);
+                setTimeout(runAdminRobotChatLoop, 7900);
+            }
+            runAdminRobotChatLoop();
         })();
     </script>
 </body>
